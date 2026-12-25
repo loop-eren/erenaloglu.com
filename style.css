@@ -31,6 +31,7 @@ button{padding:0;border:0;background:none;cursor:pointer}
 .top nav{display:flex;flex-wrap:wrap;gap:4px 24px}
 .top a{text-decoration:none}
 .top a:hover,.top button:hover{text-decoration:underline;text-underline-offset:.2em}
+.tools{display:flex;gap:20px;white-space:nowrap}
 .top button{color:var(--muted);white-space:nowrap}
 
 .intro{display:grid;grid-template-columns:minmax(0,1fr) 208px;gap:64px;align-items:start;padding:64px 0 72px}
@@ -61,14 +62,15 @@ tbody th{font-weight:400;white-space:nowrap}
 .entry{display:grid;grid-template-columns:168px minmax(0,1fr);gap:4px 24px;margin-top:26px}
 .entry p{max-width:38em}
 .when{color:var(--muted)}
-#iletisim p{margin-top:14px}
+#iletisim p,#contact p{margin-top:14px}
 footer{padding:24px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.875rem}
 
 @media screen and (max-width:720px){
   .page{padding:0 20px}
   .top{padding:18px 0}
-  .top{font-size:.875rem;gap:12px}
-  .top nav{gap:4px 14px}
+  .top{font-size:.8125rem;gap:12px}
+  .top nav{gap:4px 12px}
+  .tools{gap:12px}
   h1{font-size:2rem}
   .intro{grid-template-columns:1fr;gap:28px;padding:28px 0 48px}
   .intro img{width:132px;grid-row:1}
@@ -92,10 +94,10 @@ footer{padding:24px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
   footer,.top,.search,.more,.note,.skip,.notice,thead th:last-child{display:none!important}
   .intro{padding:0 0 18pt;grid-template-columns:1fr 90pt}
   main{display:flex;flex-direction:column}
-  #ozgecmis{order:1}
-  #yazilar{order:2}
+  #ozgecmis,#resume{order:1}
+  #yazilar,#work{order:2}
   #cve{order:3}
-  #iletisim{display:none}
+  #iletisim,#contact{display:none}
   .links a[href^="mailto:"]::after{content:": sahnuraloglu@gmail.com"}
   .links{margin-top:10pt}
   .bio{margin-top:10pt;font-size:11pt}

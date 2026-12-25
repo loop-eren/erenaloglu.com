@@ -3,12 +3,16 @@
   const $ = id => document.getElementById(id);
   const root = document.documentElement;
 
+  const text = root.lang === 'en'
+    ? { light: 'Light theme', dark: 'Dark theme', all: 'Show all', less: 'Show fewer', found: n => `${n} records found` }
+    : { light: 'Açık tema', dark: 'Koyu tema', all: 'Tümünü göster', less: 'Daha az göster', found: n => `${n} kayıt bulundu` };
+
   // Tema
   const themeButton = $('theme-toggle');
   const setTheme = theme => {
     root.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#141414' : '#ffffff';
-    themeButton.textContent = theme === 'dark' ? 'Açık tema' : 'Koyu tema';
+    themeButton.textContent = theme === 'dark' ? text.light : text.dark;
   };
   setTheme(root.dataset.theme);
   themeButton.hidden = false;
@@ -38,9 +42,9 @@
     });
     $('cve-table').hidden = found === 0;
     $('empty').hidden = found > 0;
-    $('count').textContent = words.length ? `${found} kayıt bulundu` : '';
+    $('count').textContent = words.length ? text.found(found) : '';
     showAll.hidden = words.length > 0;
-    showAll.textContent = expanded ? 'Daha az göster' : 'Tümünü göster';
+    showAll.textContent = expanded ? text.less : text.all;
     showAll.setAttribute('aria-expanded', String(expanded));
   }
   input.addEventListener('input', update);
